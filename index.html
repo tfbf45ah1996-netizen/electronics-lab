@@ -1,0 +1,129 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>مختبر الإلكترونيات • BENCH 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122734;color:white;font:16px Tahoma,Arial;overflow:hidden}canvas{display:block;width:100vw;height:100vh}button,select{font:inherit;cursor:pointer;color:inherit;background:#15323f;border:1px solid #ffffff35;padding:9px 15px;border-radius:8px}button:hover,button:focus-visible{border-color:#72e6d4}button:focus-visible{outline:2px solid white}#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}.bar{position:absolute;top:20px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between}.badge,#hint,#help,.panel{background:#081f2df2;border:1px solid #d2ffff30;box-shadow:0 8px 28px #04171e28;border-radius:12px}.badge{padding:12px 18px;font-weight:bold}.accent{color:#67e0c8}#aim{position:absolute;left:50%;top:50%;width:9px;height:9px;border:2px solid white;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 4px black}#hint,#help{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 16px}#hint{top:54%;font-size:14px}#help{bottom:18px;font-size:14px}kbd{color:#99fbe1;font: bold 14px monospace}#menu{position:fixed;inset:0;background:linear-gradient(0deg,#0313209c,transparent 57%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:5vh}.panel{padding:20px 26px;width:min(610px,94vw);line-height:1.65}.line{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{font-size:24px;margin:0}p{font-size:14px;margin:8px 0;color:#d2e4ec}#go{background:#75e8cf;color:#082b36;font-weight:bold;min-width:125px}#settings{border-top:1px solid #ffffff29;margin-top:12px;padding-top:12px}input{accent-color:#75e8cf;max-width:26vw}[hidden]{display:none!important}@media(max-height:560px){.panel{padding:10px}#menu{padding-bottom:2vh}.bar{top:8px}}
+</style><style>
+#dmm{position:absolute;right:8px;top:19%;width:170px;text-align:center;background:#172532;padding:9px;border:5px solid #f3ad30;border-radius:16px;pointer-events:auto;box-shadow:0 7px 18px #0b203b40}#dmm.other{right:auto;left:8px}#reading{background:#cedfbd;color:#182520;direction:ltr;font:bold 23px monospace;padding:10px 0;margin:7px 0;border-radius:4px}#status{font-size:12px;min-height:30px}#wires #dmm button{margin:3px 0;padding:6px;font-size:12px}#probe0,#probe1,#range{width:100%;direction:ltr}#probe0{background:#992831}#probe1{background:#050d17}.current{outline:2px solid #70eed6}#tips{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#handNote{position:absolute;right:12px;bottom:14px;background:#0d273aeb;color:#fff;padding:9px;border-radius:8px;font-size:13px}#dmm small{font:bold 11px monospace;letter-spacing:1px}#dmm p{font-size:11px;line-height:1.65;margin:4px}#wires nav{max-width:98vw;flex-wrap:wrap;width:max-content;justify-content:center}
+@media(max-height:580px){#dmm{transform:scale(.79);transform-origin:top right;top:15%}#dmm.other{transform-origin:top left}#handNote{bottom:70px}}
+</style>
+<style>@media(max-width:990px){#wires footer{left:61%;font-size:12px}#wires footer small{display:none}}</style><style>
+#gen summary{cursor:pointer;color:#75e8cf;padding:4px}#gen label{display:flex;align-items:center;justify-content:space-between;margin:4px;gap:6px;font-size:12px}#gen input,#gen select{font:13px monospace;padding:4px;width:87px;border:1px solid #528093;border-radius:5px;background:#163449;color:white}#fault{max-width:156px;color:#ffca7d;font-size:12px}#trace{font:11px monospace;color:#afe8de;padding-bottom:5px}#reading{font-size:20px}#dmm{max-height:70vh;overflow:auto;top:13%}#source{max-height:75vh;overflow:auto}#source:has(#gen[open]){z-index:5}#dmm.other{z-index:3}#gen{margin-bottom:3px}
+</style><style>
+@font-face{font-family:Tajawal;font-weight:400;src:url('./fonts/Tajawal-Regular.ttf')}
+@font-face{font-family:Tajawal;font-weight:700;src:url('./fonts/Tajawal-Bold.ttf')}
+body,button,select,#wires button,#color,#wires #dmm button{font-family:Tajawal,Arial,sans-serif;font-weight:700}
+body{font-size:18px}p,#help,#hint,#wires{font-size:16px}#dmm p,#status{font-size:13px}
+#instrument{position:fixed;inset:0;background:#031321eb;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;z-index:10;backdrop-filter:none}
+#case4{width:min(1180px,96vw);max-height:96vh;overflow:auto;background:linear-gradient(140deg,#eef1eb,#b6c2c7);border:4px solid #d6ddda;box-shadow:0 16px 60px #020d1980,inset 0 -5px 0 #919ea4;border-radius:21px;color:#162f3b;padding:14px;direction:ltr}
+#case4 header,#case4 footer,#keys4 section{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#case4 header{margin-bottom:13px}
+#case4 header strong{font:bold 18px monospace;margin-right:auto;letter-spacing:.7px}
+#case4 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(365px,1fr);gap:14px;align-items:center}
+#screen4{width:100%;height:auto;display:block;border:10px solid #213644;border-radius:12px;box-shadow:0 0 0 3px #a3afb4}
+#keys4 section{padding:7px 4px;background:#cad3d4;border-radius:8px;box-shadow:inset 0 1px 3px #66768382;justify-content:space-evenly;margin-bottom:7px}
+#keys4 strong,#keys4 output{font:bold 12px monospace;color:#1d3f51}
+#case4 button{border:1px solid #889497;background:linear-gradient(#f9fcf9,#c8d0ce);color:#162c39;box-shadow:0 2px 1px #627782;border-radius:6px;font-size:14px;padding:7px 10px}
+#keys4 button{font:bold 12px monospace;padding:8px}
+#case4 .lit,#case4 button:hover{background:#7ce5bf;color:#082b29}#case4 button:active{transform:translateY(2px)}
+#case4 footer{margin-top:13px;justify-content:space-between;direction:rtl;font-size:14px}
+#case4 footer div{max-width:75%}#liveMeter{direction:ltr;background:#233b41;color:#b5f4ca;border-radius:6px;font:bold 14px monospace;padding:8px}#liveMeter:empty{display:none}
+.dial4{display:grid;justify-items:center;gap:4px;cursor:ns-resize;touch-action:none;user-select:none;font:bold 11px monospace;min-width:62px}
+.dial4 i{width:clamp(36px,4vw,55px);aspect-ratio:1;background:radial-gradient(#f4f5ee 45%,#d1d6ce 54%,#b2bbb7 62%,#687984 68%);border-radius:50%;box-shadow:0 0 0 2px #8c9aa1,0 3px 8px #263e4a78;display:flex;justify-content:center}
+.dial4 i:before{content:'';height:26%;width:4px;background:#224050;margin-top:3px;border-radius:2px}.dial4:hover i{outline:2px solid #178879}
+@media(max-width:800px){#case4 main{display:block}#keys4{margin-top:10px}}
+</style>
+<style>
+#guide{position:absolute;left:0;top:0;bottom:0;width:clamp(295px,27vw,385px);background:#0a2231;color:#eff9fc;overflow:auto;pointer-events:auto;padding:15px;box-shadow:5px 0 20px #00101942;scrollbar-width:thin;z-index:4}
+#guide select,#guide button{padding:7px;font-size:14px}#guide select{width:100%;background:#183c4e}#guide p{line-height:1.55;color:#ddf1fa}#guide small{color:#afd0dc}.studyHead,.pair,.choices{display:flex;align-items:center;gap:6px;margin-bottom:9px}.studyHead{font-size:20px;justify-content:space-between}#guide .studyHead small{font:12px monospace;color:#75e8cf}#guide button{flex:1}#guide #fold{flex:none}.schem{display:block;background:#eff6f3;border-radius:11px;width:100%}.schem path,.schem circle,.schem rect{stroke:#143f50;stroke-width:2;fill:none}.schem text{text-anchor:middle;fill:#0b4151;font:bold 11px monospace}.schem [data-part]{cursor:pointer}.schem [data-part]:hover path{stroke:#ee623c}.schem .flow{stroke:#00ab79;stroke-width:4;stroke-dasharray:6 5;animation:flow 2s linear infinite}.schem .down{animation-delay:-1s}@keyframes flow{0%,49%{opacity:1;stroke-dashoffset:-22}50%,100%{opacity:0;stroke-dashoffset:-44}}
+.formula,.graph5 b{display:block;font:bold 14px monospace;color:#ffce75;text-align:center;margin:9px 0}
+#guide #preset,#guide #grade,#guide #reset5{width:100%;margin:8px 0;background:#6be3c5;color:#073539}#guide #reset5{background:#173646;color:white}#guide progress{width:100%;accent-color:#5aebbf}#guide summary{padding:9px 0;cursor:pointer}#rows button{width:100%;text-align:left;font:13px monospace;margin-bottom:3px}#guide .ok{color:#79f5c6}#guide .bad{color:#ff998d}#plot5{font-size:13px;color:#a7cbd7}.graph5{background:#051725;border-radius:10px;padding:8px;text-align:center;color:#59dcd4}.graph5 span{color:#ffcd60}#inputs label{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;font:12px monospace;gap:5px;margin:6px 0}#inputs input{width:100%;padding:6px;border-radius:5px;border:1px solid #416578;background:#123447;color:white}#ghosts,#drag5{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires.study{--side:clamp(295px,27vw,385px)}#wires.study nav,#wires.study footer{left:calc(50% + var(--side)/2);max-width:calc(99% - var(--side))}#wires.study #source,#wires.study #dmm.other{left:calc(var(--side) + 6px)!important}#wires.study footer small{display:none}#wires.study footer{left:calc(56% + var(--side)/2);font-size:13px}#wires #study{color:#082e35;background:#77e9ca}#wires nav{box-shadow:0 4px 15px #00213335}
+</style>
+<style>#wires.study nav button,#wires.study #color{font-size:12px;padding:6px 7px}#wires.study nav{gap:4px}#wires.study #total{font-size:13px}.schem text{direction:ltr}</style><style>
+#menu{background:linear-gradient(90deg,#031323dc 0%,#061e30a6 36%,#07182422 82%);align-items:center;justify-content:flex-start;padding:4vw;direction:ltr}
+#menu .panel{direction:rtl;width:min(470px,92vw);border-radius:23px;padding:26px;background:linear-gradient(145deg,#102f40f9,#061824f7);box-shadow:0 22px 80px #05142177;max-height:92vh;overflow:auto;scrollbar-width:thin}
+#title{font-size:26px}#menu #go{border:0;background:linear-gradient(110deg,#73f6cf,#5bdae7);padding:12px;font-size:17px}#desc{margin:18px 0;color:#d9edf5;line-height:1.9}
+#menu button,#menu select{transition:background .15s,transform .15s}#menu button:hover{transform:translateY(-2px);background:#245267}
+#xp7{float:left;color:#ffd590}#head7{font-size:14px;letter-spacing:.5px;color:#6edec8;border-bottom:1px solid #9fe9ff30;margin-bottom:18px;padding-bottom:13px}
+#rank7>div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid #ffffff1a}#rank7 b,#badges7{color:#ffcb74}#menu details{font-size:14px;padding-top:13px}#menu summary{cursor:pointer;color:#79e6d9}
+#toast7{position:fixed;bottom:15%;left:50%;transform:translateX(-50%);padding:13px 20px;background:#122432f5;border:1px solid #ffba60;border-radius:12px;z-index:40;color:#fff1c8;pointer-events:none}
+#burst7{position:fixed;z-index:9;pointer-events:none}#burst7 i{position:absolute;background:#fffbd5;width:4px;height:6px;border-radius:50%;box-shadow:0 0 9px 3px orange}#burst7 .smoke{background:radial-gradient(#505762b3,transparent 70%);width:32px;height:32px;box-shadow:none}
+#clock7{width:100%;margin:6px 0;color:#ffcc77}
+#hud{box-shadow:inset 0 0 90px #04172635}
+#screen4{box-shadow:0 0 0 3px #98a8ad,0 8px 25px #0b25375c}
+#case4 main{position:relative}
+#settings label{font-size:14px}
+</style>
+<style>
+#wires #dmm{top:11%;width:clamp(180px,29vh,294px);max-height:81vh;padding:6px;background:#101c28;border:1px solid #526475;overflow:auto;scrollbar-width:thin;transform:none}
+#face{height:auto;display:block;width:100%;border-radius:9%;cursor:pointer;touch-action:none}
+#reading,#dmm #trace{display:none}
+#wires #dmm #probe0,#wires #dmm #probe1{width:49%}
+#status{line-height:1.25;margin:4px 0;color:#ffe19a}
+#wires #dmm button{padding:4px}
+</style><style>#case4{background:linear-gradient(155deg,#fafaf5,#d0d3cd 44%,#afb6b6);padding:14px 20px 18px}
+#case4 main{align-items:center;gap:20px}
+#fascia{min-width:0;padding:0 8px}
+#brand,#sockets{display:flex;align-items:center;gap:14px;font:700 clamp(11px,1.15vw,16px) Arial;letter-spacing:.5px}
+#brand{margin-bottom:10px}
+#badge{background:#a62235;color:white;padding:3px 9px;font:bold 19px Arial}
+[data-model="1"] #badge{background:#f1ce36;color:#141d27}
+[data-model="2"] #badge{background:#1979ab}
+#sockets{justify-content:space-evenly;margin:10px auto 0;font:bold 12px monospace}
+#sockets span{text-align:center;min-width:65px}
+#sockets span:after{content:'';display:block;width:35px;height:35px;margin:4px auto;border-radius:50%;background:radial-gradient(circle,#12171a 23%,#716b59 25%,#202425 31%,#d8d9d0 32%,#626668 44%,var(--ring) 46% 63%,#373d40 65%);box-shadow:inset 1px 2px 3px #fff8,2px 4px 5px #0006}
+#case4 #screen4{border:9px solid #373e46;box-shadow:0 1px 1px 3px #f8f9ed,0 -2px 1px 4px #858e90}
+#case4 #keys4 section{background:linear-gradient(#c3c9ca,#d9dcda);box-shadow:inset 0 2px 4px #49555970,0 1px 1px white;padding:9px 4px}
+#case4 #keys4 button{border-radius:4px;border:1px solid #a2a7a4;box-shadow:0 3px 1px #6a7171,1px 4px 5px #29303466,inset 1px 1px 2px #fffa;background:linear-gradient(#f9faf5,#bbbeb9)}
+#case4 #keys4 button.lit{background:linear-gradient(#afffb7,#54e781);box-shadow:0 2px 1px #39855c,0 0 9px #54ff81}
+#case4 .dial4 i{background:radial-gradient(circle at 46% 44%,#dadbd4 35%,#f9faf5 48%,#babcb6 53%,transparent 55%),repeating-conic-gradient(#929692 0 3deg,#dddeda 4deg 7deg);box-shadow:0 0 0 2px #6c7376,2px 5px 7px #172d3880}
+#case4[data-model="2"]{width:min(615px,96vw)}
+#case4[data-model="2"] main{display:flex;flex-direction:column;gap:10px}
+[data-model="2"] #fascia{width:100%}
+[data-model="2"] #keys4{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;border-top:5px solid #1884c4}
+[data-model="2"] #keys4 section:first-child{grid-column:span 2;order:3}
+[data-model="2"] #keys4 strong{width:100%;text-align:center}
+[data-model="2"] #keys4 section:nth-child(3){order:-1}
+[data-model="2"] .dial4:nth-child(2){order:2}
+[data-model="2"] #keys4 section:first-child strong{width:auto}
+@media(min-width:801px) and (max-height:790px){#case4:not([data-model="2"]){width:min(1020px,97vw)}#case4 .dial4 i{width:40px}}
+</style><style>#case4[data-model="2"] #deviceName{display:none}#case4[data-model="2"] header{justify-content:center}#case4[data-model="2"] footer{margin-top:6px;font-size:12px}#case4[data-model="2"] #keys4 section{padding:6px 3px;margin:0}#case4[data-model="2"] #keys4{margin:0}</style><style>
+#zoom8{position:absolute;bottom:10px;right:12px;pointer-events:auto;display:flex;padding:4px;gap:3px;background:#102a38;border-radius:12px;z-index:4}
+#wires #zoom8 button{font:bold 17px Arial;min-width:34px;padding:7px}
+#wires #zoom8 #pct8{color:#7effde;font-size:14px}
+#wires #readout{font-size:17px;color:#fff}
+#rope{stroke-linecap:round;filter:drop-shadow(1px 3px 2px #0005)}
+#tips path{stroke-linecap:round}
+@media(max-width:960px){#wires footer small{display:none}#zoom8{bottom:60px}}
+</style><style>#tele9{position:absolute;top:10%;left:50%;transform:translateX(-50%);pointer-events:none;max-width:53vw;text-align:center}#cap9,#damage9{background:#102c3df5;color:#83ffe1;font:bold 15px monospace;padding:7px 14px;border-radius:10px;margin:3px}#damage9{color:#ffc484}</style></head>
+<body>
+<div id="burst7"></div><div id="toast7" hidden></div><div id="hud"><span id="handNote" hidden>B للقياس　 M لإرجاع الجهاز</span><div class="bar"><div class="badge"><span class="accent">10</span>　مختبر الإلكترونيات</div><button id="pause">الإعدادات　Esc</button></div><div id="aim" hidden></div><div id="hint" hidden></div><div id="help" hidden><kbd>WASD</kbd> حركة　 <kbd>F</kbd> فحص　 <kbd>R</kbd> رجوع للطاولة　 <kbd>Tab</kbd> الدليل</div></div>
+<div id="menu"><div class="panel"><div id="head7"><span id="xp7"></span> BENCH　/　10</div><div class="line"><h1 id="title">مختبر الدايود والتقويم</h1><button id="go">ادخل المختبر</button></div>
+<p id="desc">اضغط Tab لفتح التجارب، B للتوصيل وM للملتي ميتر. افتح الأوسيلوسكوب بزر 1، والمولّد بزر 2، ومجهّز القدرة بزر 3.</p>
+<div class="line"><span class="accent" style="font-size:13px">٩ تجارب　•　تدريب تفاعلي</span><button id="options">ضبط العرض</button></div>
+<details><summary>نتائجي وأفضل الأوقات</summary><div id="badges7"></div><div id="rank7"></div><p>نجمة مع الحل، نجمتان بدون مساعدة، وثلاث عند إتمام التحدي دون مساعدة خلال 180 ثانية. من زر التحدي تبدأ بدائرة فارغة.</p></details>
+<div id="settings" hidden><div class="line"><label>الصوت <input type="range" id="volume7" value="40"></label><label><input type="checkbox" id="music7">موسيقى</label><label><input type="checkbox" id="voice7">إرشاد صوتي</label></div><button id="repair7">استبدال القطع التالفة وإعادة الحماية</button><div class="line"><label>الجودة <select id="quality"><option value=".7">منخفضة</option><option value="1" selected>متوسطة</option><option value="1.5">عالية</option></select></label><label>حساسية الماوس <input id="speed" type="range" min="3" max="22" value="10"></label></div><p>إذا تعذّر قفل المؤشر، اسحب بزر الماوس الأيسر للنظر. اضغط H لإخفاء التلميحات وEsc للقائمة.</p></div></div></div>
+<style>
+#wires{position:fixed;inset:0;pointer-events:none;font-size:14px}#wires nav,#wires footer{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#071e2ef5;border:1px solid #aacdcc55;border-radius:12px;padding:6px 10px;white-space:nowrap}#wires nav{top:6px;pointer-events:auto}#wires footer{bottom:6px;flex-direction:column;padding:8px 15px}#wires button,#color{font-size:13px;padding:7px 10px}#wires button:disabled{opacity:.45;cursor:default}#wires button.on,#leave{color:#72ead0;border-color:#72ead0}#readout{color:#a1ffe4;font-weight:bold}#tags span{position:absolute;transform:translate(-50%,-50%);background:#062b3de6;color:white;border-radius:4px;padding:1px 3px;font:11px monospace;direction:ltr}#total{color:#9ff4da}#wires small{color:#c8d9e0}@media(max-width:870px){#wires button,#color{font-size:11px;padding:6px 4px}#wires nav{gap:3px;flex-wrap:wrap;width:max-content;max-width:99vw}}
+</style>
+<div id="wires" hidden><aside id="guide" hidden></aside><svg id="ghosts"></svg><svg id="drag5"><path id="rope" fill="none" stroke-width="5" stroke-linecap="round"/><circle id="halo" r="10" stroke="#00ffe1" fill="#05334344" stroke-width="3" cx="-80"/></svg><svg id="tips"></svg><aside id="dmm" hidden><canvas id="face" aria-label="DT-9205A"></canvas><div id="reading" aria-live="polite"></div><div id="status"></div><div id="trace" hidden dir="ltr"><svg width="100%" viewBox="0 0 148 48"><path d="M0 24H148" stroke="#436075"/><polyline id="curve" stroke="#74f4d2" fill="none" stroke-width="1.7"/></svg><div id="detail"></div></div><select style="direction:ltr;width:100%;padding:6px" aria-label="وضع القياس" id="range"><option value="2">V ⎓  DC</option><option value="3">V ~ AC</option><option value="4">mA ⎓ DC</option><option value="5">mA ~ AC</option><option value="0">Ω  مقاومة</option><option value="1">)))  استمرارية</option></select><button id="probe0"></button><button id="probe1"></button><button id="clearProbes">رفع المجسّات</button> <button id="swap">نقل ⇄</button></aside>
+<div id="source" style="pointer-events:auto;position:absolute;bottom:8px;left:8px;background:#0c2435;color:white;border-radius:10px;padding:7px;text-align:center;direction:ltr"><details id="gen"><summary>∿　إعدادات AC</summary>
+<label>الشكل<select id="shape"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option></select></label>
+<label>Hz<input type="number" id="freq" min="1" max="50000" value="50"></label>
+<label>V peak<input type="number" id="peak" min=".1" max="12" value="5" step=".1"></label>
+<label>Offset V<input type="number" id="offset" min="-10" max="10" value="0" step=".1"></label>
+<label>Phase °<input type="number" id="phase" min="-360" max="360" value="0"></label>
+<label>Duty %<input type="number" id="duty" min="1" max="99" value="50"></label>
+<label>Ns/Np<input type="number" id="ratio" min=".1" max="4" step=".1" value="1"></label>
+<label>RV %<input type="number" id="pot" min="1" max="99" value="50"></label>
+<small>GEN1 • النسبة والمقاومات مشتركة</small></details><div id="fault" dir="rtl"></div>
+<label for="volts">DC　<b id="setpoint"></b></label><br><input type="range" id="volts" min="0" max="60" step="0.01" value="5" style="width:min(145px,18vw)"></div><div id="tags"></div>
+<div id="tele9"><div id="cap9" dir="ltr" hidden></div><div id="damage9" hidden></div></div><div id="zoom8" dir="ltr"><button id="out8" title="تصغير">−</button><button id="pct8" title="تركيز وسط البورد">116%</button><button id="in8" title="تكبير">+</button></div><nav><button id="leave">رجوع B</button><button id="study">التجارب Tab</button><button id="open4">الأجهزة 1–3</button><button id="meter">ملتي ميتر M</button><span id="total"></span><select id="color" aria-label="لون السلك"><option value="auto">تلقائي</option><option value="#dc2826">🔴 أحمر</option><option value="#131d2d">⚫ أسود</option></select><button id="undo">تراجع Z</button><button id="redo">إعادة Y</button><button id="names">الأسماء Q</button><button id="fit">عرض كامل R</button><button id="cut">فصل Del</button><button id="resetW">مسح الأسلاك</button></nav>
+<footer><span id="readout"></span><small>اسحب السلك أو المجسّ　·　يمين لنقل طرف　·　Esc للإلغاء　·　العجلة للتكبير　·　Shift وسحب للتحريك</small></footer></div>
+<div id="instrument" hidden><div id="case4">
+<header><strong id="deviceName"></strong><button id="tab0">1　الأوسيلوسكوب</button><button id="tab1">2　مولّد الإشارة</button><button id="tab2">3　مجهّز القدرة</button><button id="exit4">رجوع ×</button></header>
+<main><div id="fascia"><div id="brand"><b id="badge"></b><span id="spec"></span></div><canvas id="screen4" width="1024" height="740"></canvas><div id="sockets"></div></div><div id="keys4"></div></main>
+<footer><div><div id="note4"></div>اسحب المقبض أو استخدم العجلة. انقر مرّتين لإدخال قيمة. اضغط Esc للرجوع.</div><span id="liveMeter"></span></footer>
+</div></div>
+<script type="module" src="/game/main.js"></script></body></html>
+
+
