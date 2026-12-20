@@ -1,0 +1,9 @@
+node_modules/
+dist/
+ui/
+Bench0*.html
+.env*
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
